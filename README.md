@@ -1,48 +1,28 @@
-# DSA_project_Digital_get_down
-Got it — let’s make this super clear and beginner-friendly so you can get your Angular app running quickly.
+# Digital Get Down
 
-🚀 Steps to Start an Angular App
+This project displays Austin Animal Center adoption totals by breed. The Flask
+API reads the included CSV and sorts the results with either merge sort or quick
+sort; the Angular app renders those results as animal cards.
 
-Install Node.js & npm
+## Run the application
 
-Download and install Node.js (it comes with npm).
-Verify installation:
-Bash
+1. Install the Flask dependency and start the backend from the repository root:
 
-Copy code
-node -v
-npm -v
-Install Angular CLI
+   ```powershell
+   python -m pip install -r requirements.txt
+   python app.py
+   ```
 
-Angular CLI is the tool that sets up and manages Angular projects.
-Bash
+2. In a second terminal, start Angular:
 
-Copy code
-npm install -g @angular/cli
-Create a New Angular Project
+   ```powershell
+   cd my-angular-app
+   npm install
+   npm start
+   ```
 
-Run:
-Bash
+3. Open `http://localhost:4200`. The Angular development server proxies `/api`
+   requests to Flask on port 5000.
 
-Copy code
-ng new my-angular-app
-Choose options (routing, stylesheet format) as prompted.
-Navigate to Your Project Folder
-
-Bash
-
-Copy code
-cd my-angular-app
-Start the Development Server
-
-Bash
-
-Copy code
-ng serve
-Open your browser and go to http://localhost:4200 — your app is live!
-💡 Quick Tips
-
-Use ng generate component component-name to add new components.
-Keep your code organized in src/app.
-The CLI handles most boilerplate, so focus on building features.
-If you want, I can also give you a minimal Angular starter template so you can skip some setup and jump straight into coding. Would you like me to prepare that?
+The sort buttons call `GET /api/breeds?sort=merge` and
+`GET /api/breeds?sort=quick`. Search filters the returned breed cards.

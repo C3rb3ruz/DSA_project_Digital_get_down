@@ -50,7 +50,6 @@
     mix-blend-mode: screen;
 }
 
-/* Color Overlays */
 .pink {
     background: rgba(255, 150, 190, 0.48);
 }
@@ -67,7 +66,6 @@
     background: rgba(190, 150, 255, 0.48);
 }
 
-/* Base Sizes */
 .heart-small {
     width: 40%;
 }
@@ -76,9 +74,6 @@
     width: 65%;
 }
 
-/* Alternating Vertical Stack Layout */
-
-/* 1. First Heart: Top-Left */
 .heart-top-left {
     top: 0%;
     left: 8%;
@@ -86,7 +81,6 @@
     transform: rotate(-6deg);
 }
 
-/* 2. Second Heart: Middle-Right (Alternating) */
 .heart-top-right {
     top: 30%;
     right: 8%;
@@ -94,7 +88,6 @@
     transform: rotate(6deg);
 }
 
-/* 3. Third Heart: Bottom-Left (Alternating back) */
 .heart-bottom {
     top: 58%;
     left: 12%;
@@ -102,7 +95,6 @@
     transform: rotate(-4deg);
 }
 
-/* Hover Effects */
 .heart-top-left:hover {
     transform: rotate(-6deg) scale(1.04);
 }
@@ -115,7 +107,6 @@
     transform: rotate(-4deg) scale(1.03);
 }
 
-/* Responsive Styles */
 @media (max-width: 1023px) {
     .heart-gallery {
         max-width: 580px;
@@ -159,5 +150,241 @@
 @media (max-width: 420px) {
     .heart-gallery {
         aspect-ratio: 1 / 1.6;
+    }
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px clamp(20px, 7vw, 96px);
+    background: #fff;
+}
+
+.brand {
+    color: #24213b;
+    font-size: 1.25rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.search-box input {
+    width: min(320px, 45vw);
+    padding: 11px 15px;
+    border: 1px solid #dedbe7;
+    border-radius: 999px;
+    background: #faf9fc;
+    font: inherit;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 55px 32px 80px;
+}
+
+.hero-copy {
+    max-width: 460px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #9c4a83;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 0 0 16px;
+    color: #252238;
+    font-size: clamp(2.5rem, 5vw, 4.1rem);
+    line-height: 1.05;
+}
+
+.hero-copy > p:not(.eyebrow) {
+    color: #625e70;
+    line-height: 1.7;
+}
+
+.explore-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 19px;
+    border-radius: 8px;
+    background: #edb4d2;
+    color: #2f2030;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.animals-section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 30px 32px 80px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #252238;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.section-heading > p {
+    color: #625e70;
+}
+
+.sort-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.sort-button {
+    padding: 11px 20px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.sort-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.sort-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.merge-button {
+    background: #5143a5;
+}
+
+.quick-button {
+    background: #268567;
+}
+
+.sort-button.selected {
+    border-color: #24213b;
+    box-shadow: 0 0 0 2px #fff inset;
+}
+
+.status-message {
+    padding: 32px 16px;
+    color: #625e70;
+    text-align: center;
+}
+
+.error-message {
+    color: #a32336;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 22px;
+}
+
+.animal-card {
+    overflow: hidden;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgb(34 28 54 / 9%);
+}
+
+.animal-image {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.animal-card-content {
+    padding: 18px;
+}
+
+.animal-type {
+    margin: 0 0 5px;
+    color: #9c4a83;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.animal-card h3 {
+    margin: 0;
+    color: #252238;
+    font-size: 1.15rem;
+}
+
+.adoption-total {
+    margin: 9px 0 16px;
+    color: #268567;
+    font-weight: 750;
+}
+
+.animal-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+}
+
+.animal-details dt {
+    color: #777285;
+    font-size: 0.75rem;
+}
+
+.animal-details dd {
+    overflow: hidden;
+    margin: 2px 0 0;
+    color: #302d3e;
+    font-size: 0.88rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+    .hero {
+        gap: 15px;
+        padding-inline: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .site-header {
+        padding: 18px 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 45px 20px 30px;
+    }
+
+    .hero-copy {
+        max-width: none;
+    }
+
+    .animals-section {
+        padding: 30px 20px 55px;
     }
 }
